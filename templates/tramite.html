@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="navbar">
+    <h3>SGM - Nueva Solicitud</h3>
+    <a href="/dashboard-ciudadano" style="color: white; text-decoration: none;">Volver</a>
+</div>
+<div class="container">
+    <h2 style="color: var(--secondary);">Registrar Nuevo Trámite</h2>
+    <form method="POST" action="/nuevo-tramite" style="display: flex; flex-direction: column; gap: 16px;">
+        <label>Tipo de Trámite:</label>
+        <select name="tipo" style="padding: 10px; border-radius: 4px;">
+            <option>Licencia de Construcción</option>
+            <option>Permiso de Operación Comercial</option>
+            <option>Constancia de Vecindad</option>
+        </select>
+
+        <label>Documentos Adjuntos (PDF, JPG, PNG):</label>
+        <input type="file" name="documentos" multiple style="padding: 10px; border: 1px dashed #ccc;">
+
+        <label>Descripción / Observaciones:</label>
+        <textarea rows="4" style="padding: 10px; border-radius: 4px; border: 1px solid #ccc;"></textarea>
+
+        <button type="submit" class="btn" style="width: 200px;">Enviar Solicitud</button>
+    </form>
+</div>
+{% endblock %}

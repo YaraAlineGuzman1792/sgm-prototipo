@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGM - Municipalidad de Guatemala</title>
+    <style>
+        /* Aplicando la Guía de Estilos SGM */
+        :root {
+            --primary: #2E75B6;
+            --secondary: #1F3864;
+            --accent: #ED7D31;
+            --success: #70AD47;
+            --bg: #f4f7f6;
+        }
+        body {
+            font-family: 'Roboto', 'Inter', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .navbar {
+            background-color: var(--secondary);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-accent { background-color: var(--accent); }
+    </style>
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>

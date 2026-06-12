@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="navbar">
+    <h3>SGM - Portal Ciudadano</h3>
+    <a href="/login" style="color: white; text-decoration: none;">Cerrar Sesión</a>
+</div>
+<div class="container">
+    <h2>Mis Trámites Activos</h2>
+    <a href="/nuevo-tramite" class="btn btn-accent" style="margin-bottom: 20px;">+ Nuevo Trámite</a>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <tr style="background-color: var(--primary); color: white;">
+            <th style="padding: 12px; text-align: left;">Expediente</th>
+            <th style="padding: 12px; text-align: left;">Tipo</th>
+            <th style="padding: 12px; text-align: left;">Fecha</th>
+            <th style="padding: 12px; text-align: left;">Estado</th>
+        </tr>
+        {% for tramite in tramites %}
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 12px;">{{ tramite.id }}</td>
+            <td style="padding: 12px;">{{ tramite.tipo }}</td>
+            <td style="padding: 12px;">{{ tramite.fecha }}</td>
+            <td style="padding: 12px; font-weight: bold; color: {% if tramite.estado == 'aprobado' %}var(--success){% else %}var(--accent){% endif %};">
+                {{ tramite.estado | upper }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
