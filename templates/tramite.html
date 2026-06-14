@@ -9,16 +9,16 @@
     <form method="POST" action="/nuevo-tramite" style="display: flex; flex-direction: column; gap: 16px;">
         <label>Tipo de Trámite:</label>
         <select name="tipo" style="padding: 10px; border-radius: 4px;">
-            <option>Licencia de Construcción</option>
-            <option>Permiso de Operación Comercial</option>
-            <option>Constancia de Vecindad</option>
+            <option value="Licencia de Construcción">Licencia de Construcción</option>
+            <option value="Permiso de Operación Comercial">Permiso de Operación Comercial</option>
+            <option value="Constancia de Vecindad">Constancia de Vecindad</option>
         </select>
 
         <label>Documentos Adjuntos (PDF, JPG, PNG):</label>
         <input type="file" name="documentos" multiple style="padding: 10px; border: 1px dashed #ccc;">
 
         <label>Descripción / Observaciones:</label>
-        <textarea rows="4" style="padding: 10px; border-radius: 4px; border: 1px solid #ccc;"></textarea>
+        <textarea name="descripcion" rows="4" style="padding: 10px; border-radius: 4px; border: 1px solid #ccc;"></textarea>
 
         <button type="submit" class="btn" style="width: 200px;">Enviar Solicitud</button>
     </form>
