@@ -1,7 +1,12 @@
+import os
 from flask import Flask, render_template, request, redirect
 from datetime import datetime
 
-app = Flask(__name__)
+# Configuración explícita para que Vercel encuentre los templates sin perderse
+directorio_actual = os.path.dirname(os.path.abspath(__file__))
+directorio_templates = os.path.join(directorio_actual, 'templates')
+
+app = Flask(__name__, template_folder=directorio_templates)
 
 # Base de datos simulada en memoria
 tramites_mock = [
